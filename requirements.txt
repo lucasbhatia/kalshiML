@@ -1,0 +1,33 @@
+# Core
+requests>=2.31.0
+pyyaml>=6.0
+python-dotenv>=1.0.0
+
+# Database
+# SQLite is built-in to Python
+
+# Data & ML
+pandas>=2.1.0
+numpy>=1.25.0
+scikit-learn>=1.3.0
+xgboost>=2.0.0
+lightgbm>=4.1.0
+
+# API & Web
+fastapi>=0.104.0
+uvicorn>=0.24.0
+
+# Scheduling
+apscheduler>=3.10.0
+
+# Crypto (for RSA-PSS signing)
+cryptography>=41.0.0
+
+# Rate limiting
+ratelimit>=2.2.1
+
+# Testing
+pytest>=7.4.0
+
+# Anthropic (Phase 2)
+anthropic>=0.39.0

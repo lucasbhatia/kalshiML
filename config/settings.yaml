@@ -1,0 +1,56 @@
+# Kalshi Trading System Configuration
+
+api:
+  base_url: "https://api.elections.kalshi.com/trade-api/v2"
+  demo_url: "https://demo-api.kalshi.co/trade-api/v2"
+  use_demo: true
+  rate_limit_read: 10    # Conservative to avoid 429s
+  rate_limit_write: 5    # Conservative to avoid 429s
+  request_delay_ms: 100  # ~100ms between calls
+
+strategy:
+  min_yes_price: 0.05       # Wide range — edge is across all prices
+  max_yes_price: 0.95
+  min_volume: 20            # Small markets have MORE edge (inefficient pricing)
+  min_net_edge: 0.10        # Only fat pitches — 10%+ edge after fees/slippage
+  min_orderbook_depth: 5
+  max_time_to_close_days: 14
+  min_time_to_close_hours: 2
+
+risk:
+  initial_bankroll: 500.0   # $500 starting bankroll
+  fractional_kelly: 0.25    # Quarter Kelly
+  max_position_pct: 0.03    # 3% max per trade ($15 at $500)
+  max_correlated_pct: 0.10  # 10% max per correlated cluster
+  max_deployed_pct: 0.50    # 50% max deployed at once
+  max_daily_loss_pct: 0.08  # 8% daily loss limit ($40)
+  max_weekly_loss_pct: 0.15 # 15% weekly loss limit ($75)
+  max_drawdown_pct: 0.25    # 25% kill switch (was 35%)
+  min_bankroll_reserve: 0.50
+  min_bet_dollars: 1.0
+  max_bet_pct: 0.03
+
+data:
+  snapshot_interval_minutes: 15
+  orderbook_snapshot_interval_minutes: 5
+  categories_to_track:
+    - "Weather"
+    - "Economics"
+    - "Sports"
+  db_path: "data/kalshi.db"
+
+model:
+  retrain_interval_days: 7
+  min_training_samples: 200
+  brier_score_threshold: 0.22
+  calibration_window: 50
+
+backtest:
+  walk_forward_train_months: 6
+  walk_forward_test_months: 1
+
+llm:
+  provider: "anthropic"
+  model: "claude-sonnet-4-20250514"
+  max_tokens: 1000
+  new_market_min_divergence: 0.15

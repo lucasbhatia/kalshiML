@@ -1,0 +1,69 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+@import url("https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@400;500;600;700&display=swap");
+
+@layer base {
+  :root {
+    --bg: #0a0a0f;
+    --card: #1a1a2e;
+    --border: #16213e;
+  }
+
+  body {
+    @apply bg-surface-bg text-gray-100 font-mono antialiased;
+  }
+
+  * {
+    @apply border-surface-border;
+  }
+
+  /* Scrollbar styling */
+  ::-webkit-scrollbar {
+    width: 6px;
+    height: 6px;
+  }
+
+  ::-webkit-scrollbar-track {
+    @apply bg-surface-bg;
+  }
+
+  ::-webkit-scrollbar-thumb {
+    @apply bg-surface-border rounded-full;
+  }
+
+  ::-webkit-scrollbar-thumb:hover {
+    @apply bg-gray-600;
+  }
+}
+
+@layer components {
+  .metric-value {
+    @apply text-2xl font-bold font-mono tabular-nums text-right;
+  }
+
+  .table-header {
+    @apply text-xs font-semibold uppercase tracking-wider text-gray-400 px-4 py-3 text-left;
+  }
+
+  .table-cell {
+    @apply px-4 py-3 text-sm font-mono;
+  }
+
+  .table-cell-right {
+    @apply px-4 py-3 text-sm font-mono text-right tabular-nums;
+  }
+
+  .card {
+    @apply bg-surface-card border border-surface-border rounded-xl p-6;
+  }
+
+  .badge-win {
+    @apply inline-flex items-center px-2 py-0.5 rounded text-xs font-semibold bg-profit/20 text-profit;
+  }
+
+  .badge-loss {
+    @apply inline-flex items-center px-2 py-0.5 rounded text-xs font-semibold bg-loss/20 text-loss;
+  }
+}
